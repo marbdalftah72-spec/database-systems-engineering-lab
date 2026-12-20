@@ -1,0 +1,159 @@
+/* Mega 5/5 DB+OS dashboard — Arabic RTL first, English LTR toggle.
+   No external fonts/frameworks; logical CSS properties so dir=rtl/ltr
+   flips layout automatically. */
+:root {
+  --bg: #0f1420;
+  --surface: #171e2e;
+  --surface-2: #1e2740;
+  --border: #2b3654;
+  --text: #e8ecf6;
+  --muted: #9aa7c4;
+  --accent: #4f8cff;
+  --accent-2: #2dd4bf;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --radius: 12px;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3 { margin: 0; line-height: 1.35; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; color: var(--muted); margin-bottom: .6rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+
+/* ---------- top bar / tabs ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+  padding: .9rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: .8rem; }
+.brand-mark {
+  font-size: 1.6rem; color: var(--accent-2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: .15rem .55rem; background: var(--surface-2);
+}
+.subtitle { margin: 0; color: var(--muted); font-size: .85rem; }
+.topbar-actions { display: flex; align-items: center; gap: .6rem; }
+.badge {
+  font-size: .8rem; padding: .2rem .65rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted);
+}
+.badge-live { color: var(--accent-2); border-color: var(--accent-2); }
+.badge-mock { color: var(--warn); border-color: var(--warn); }
+
+.tabs {
+  display: flex; gap: .4rem; flex-wrap: wrap;
+  padding: .6rem 1.25rem 0;
+}
+.tab {
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: .5rem 1.1rem; cursor: pointer; font: inherit;
+}
+.tab:hover { color: var(--text); }
+.tab.is-active { background: var(--surface); color: var(--text); font-weight: 600; }
+
+main { padding: 1rem 1.25rem 1.5rem; }
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem;
+}
+.panel-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem;
+}
+.split { display: flex; gap: 1rem; flex-wrap: wrap; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .7rem 0; }
+
+/* ---------- controls ---------- */
+.btn {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: .45rem 1rem; cursor: pointer; font: inherit;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-ghost { background: transparent; }
+.input, .sql-input {
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: .45rem .7rem; font: inherit;
+}
+.input-sm { width: 5.5rem; }
+.sql-input {
+  width: 100%; font-family: var(--mono); font-size: .95rem;
+  text-align: left; resize: vertical;
+}
+.field-label { color: var(--muted); font-size: .9rem; display: block; margin: .4rem 0 .25rem; }
+.row .field-label { display: inline; margin: 0; }
+
+/* ---------- tables ---------- */
+.table-list { list-style: none; margin: 0; padding: 0; min-width: 180px; }
+.table-list li { margin-bottom: .4rem; }
+.table-list button {
+  width: 100%; text-align: start; cursor: pointer; font: inherit;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: .5rem .8rem;
+  font-family: var(--mono);
+}
+.table-list button.is-active { border-color: var(--accent); color: var(--accent); }
+.table-list .count { color: var(--muted); font-size: .8rem; }
+.table-wrap { overflow-x: auto; margin-top: .6rem; }
+.data-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.data-table th, .data-table td {
+  border: 1px solid var(--border); padding: .4rem .7rem; text-align: start;
+  white-space: nowrap;
+}
+.data-table th { background: var(--surface); color: var(--accent-2); font-family: var(--mono); }
+.data-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, .03); }
+
+/* ---------- B+tree viz ---------- */
+.btree-viz { overflow-x: auto; padding: .5rem 0; text-align: center; }
+.btree-viz svg { max-width: none; }
+.btree-node rect { fill: var(--surface); stroke: var(--accent); rx: 6; }
+.btree-node.leaf rect { stroke: var(--accent-2); }
+.btree-node text { fill: var(--text); font-family: var(--mono); font-size: 13px; }
+.btree-edge { stroke: var(--border); stroke-width: 1.5; }
+.btree-link { stroke: var(--accent-2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* ---------- Gantt ---------- */
+.gantt { margin: 1rem 0 .4rem; overflow-x: auto; }
+.gantt-track { display: flex; min-width: 560px; }
+.gantt-block {
+  border: 1px solid var(--bg); border-radius: 6px; color: #0b0f18;
+  font-family: var(--mono); font-weight: 700; font-size: .85rem;
+  text-align: center; padding: .45rem 0; overflow: hidden;
+}
+.gantt-block.idle { background: var(--surface); color: var(--muted); font-weight: 400; }
+.gantt-axis { display: flex; min-width: 560px; color: var(--muted); font-size: .78rem; font-family: var(--mono); }
+.gantt-axis span { text-align: left; }
+
+/* ---------- paging chart ---------- */
+.chart { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: .5rem 0; font-family: var(--mono); font-size: .9rem; }
+.legend .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-inline-end: .35rem; vertical-align: -2px; }
+
+.footer { padding: 0 1.25rem 1.4rem; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.05rem; }
+  .tab { padding: .45rem .7rem; }
+  main, .topbar, .tabs { padding-inline: .7rem; }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر هندسة قواعد البيانات والأنظمة — Database + Systems Engineering Lab</title>
+<meta name="description" content="Educational database + systems engineering lab dashboard (Arabic RTL / English): tables, query console, B+tree visualizer, CPU scheduler Gantt, paging charts. Learning tool, not a production database.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">▦</span>
+    <div>
+      <h1 data-i18n="title">مختبر هندسة قواعد البيانات والأنظمة</h1>
+      <p class="subtitle" data-i18n="subtitle">Mega 5/5 — مختبر تعليمي لفهم داخليات قواعد البيانات وأنظمة التشغيل — ليس بديلًا إنتاجيًا</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="api-status" class="badge badge-mock" role="status">●</span>
+    <button id="lang-toggle" class="btn btn-ghost" type="button"
+            aria-label="Switch language / تبديل اللغة">English</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections / الأقسام">
+  <button role="tab" class="tab is-active" data-tab="tables" aria-selected="true"
+          data-i18n="tabTables">الجداول</button>
+  <button role="tab" class="tab" data-tab="query" aria-selected="false"
+          data-i18n="tabQuery">وحدة الاستعلام</button>
+  <button role="tab" class="tab" data-tab="btree" aria-selected="false"
+          data-i18n="tabBtree">شجرة B+</button>
+  <button role="tab" class="tab" data-tab="scheduler" aria-selected="false"
+          data-i18n="tabScheduler">جدولة المعالج</button>
+  <button role="tab" class="tab" data-tab="paging" aria-selected="false"
+          data-i18n="tabPaging">الترحيل (Paging)</button>
+</nav>
+
+<main>
+  <!-- ======================= Tables ======================= -->
+  <section id="panel-tables" class="panel is-active" role="tabpanel">
+    <div class="panel-head">
+      <h2 data-i18n="tablesTitle">الجداول</h2>
+      <button id="refresh-tables" class="btn" type="button"
+              data-i18n="refresh">تحديث</button>
+    </div>
+    <div class="split">
+      <aside class="card">
+        <h3 data-i18n="tableList">قائمة الجداول</h3>
+        <ul id="table-list" class="table-list"></ul>
+      </aside>
+      <div class="card grow">
+        <h3 id="table-detail-title" data-i18n="tableDetail">بيانات الجدول</h3>
+        <div class="table-wrap">
+          <table id="data-table" class="data-table">
+            <thead></thead><tbody></tbody>
+          </table>
+        </div>
+        <p id="table-meta" class="muted"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Query console ======================= -->
+  <section id="panel-query" class="panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="queryTitle">وحدة الاستعلام SQL</h2>
+      <span class="muted" data-i18n="queryHint">تتصل بـ /api/query إن وُجدت، وإلا تعمل محليًا على بيانات تجريبية</span>
+    </div>
+    <div class="card">
+      <label class="field-label" for="sql-input" data-i18n="sqlLabel">جملة SQL</label>
+      <textarea id="sql-input" class="sql-input" dir="ltr" rows="4"
+                spellcheck="false">SELECT * FROM users;</textarea>
+      <div class="row">
+        <button id="run-query" class="btn btn-primary" type="button"
+                data-i18n="run">تشغيل ▶</button>
+        <button class="btn btn-ghost example" type="button"
+                data-sql="SELECT * FROM orders;">orders</button>
+        <button class="btn btn-ghost example" type="button"
+                data-sql="SELECT id, name FROM users WHERE city = 'Cairo';">WHERE</button>
+        <button class="btn btn-ghost example" type="button"
+                data-sql="SHOW TABLES;">SHOW TABLES</button>
+      </div>
+      <p id="query-status" class="muted" role="status"></p>
+      <div class="table-wrap">
+        <table id="query-result" class="data-table">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= B+tree ======================= -->
+  <section id="panel-btree" class="panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="btreeTitle">تصوّر شجرة B+</h2>
+      <span class="muted" data-i18n="btreeHint">درجة الشجرة (order) = 4 — أقصى مفاتيح في العقدة 3</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <label class="field-label" for="btree-key" data-i18n="keyLabel">المفتاح</label>
+        <input id="btree-key" class="input" type="number" value="42" dir="ltr">
+        <button id="btree-insert" class="btn btn-primary" type="button"
+                data-i18n="insert">إدخال</button>
+        <button id="btree-random" class="btn" type="button"
+                data-i18n="insertRandom">إدخال عشوائي ×5</button>
+        <button id="btree-reset" class="btn btn-ghost" type="button"
+                data-i18n="reset">إعادة تعيين</button>
+      </div>
+      <div id="btree-viz" class="btree-viz" dir="ltr"
+           aria-label="B+tree visualization"></div>
+      <p id="btree-status" class="muted" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ======================= Scheduler ======================= -->
+  <section id="panel-scheduler" class="panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="schedulerTitle">جدولة المعالج — مخطط Gantt</h2>
+    </div>
+    <div class="card">
+      <div class="row">
+        <label class="field-label" for="sched-algo" data-i18n="algoLabel">الخوارزمية</label>
+        <select id="sched-algo" class="input">
+          <option value="fcfs">FCFS</option>
+          <option value="sjf">SJF</option>
+          <option value="rr">Round Robin</option>
+        </select>
+        <label class="field-label" for="sched-quantum" data-i18n="quantumLabel">الكمّ (Quantum)</label>
+        <input id="sched-quantum" class="input input-sm" type="number"
+               value="2" min="1" dir="ltr">
+        <button id="sched-run" class="btn btn-primary" type="button"
+                data-i18n="run">تشغيل ▶</button>
+      </div>
+      <label class="field-label" for="sched-input" data-i18n="procsLabel">
+        العمليات (اسم, زمن الوصول, زمن التنفيذ) — سطر لكل عملية</label>
+      <textarea id="sched-input" class="sql-input" dir="ltr" rows="5" spellcheck="false">P1, 0, 5
+P2, 1, 3
+P3, 2, 8
+P4, 3, 6</textarea>
+      <div id="gantt" class="gantt" dir="ltr" aria-label="Gantt chart"></div>
+      <div class="table-wrap">
+        <table id="sched-result" class="data-table">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <p id="sched-status" class="muted" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ======================= Paging ======================= -->
+  <section id="panel-paging" class="panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <h2 data-i18n="pagingTitle">استبدال الصفحات — FIFO / LRU / OPT</h2>
+    </div>
+    <div class="card">
+      <div class="row">
+        <label class="field-label" for="paging-refs" data-i18n="refsLabel">سلسلة المراجع</label>
+        <input id="paging-refs" class="input grow" dir="ltr"
+               value="7 0 1 2 0 3 0 4 2 3 0 3 2">
+        <label class="field-label" for="paging-frames" data-i18n="framesLabel">الإطارات</label>
+        <input id="paging-frames" class="input input-sm" type="number"
+               value="3" min="1" max="8" dir="ltr">
+        <button id="paging-run" class="btn btn-primary" type="button"
+                data-i18n="run">تشغيل ▶</button>
+      </div>
+      <canvas id="paging-chart" class="chart" width="880" height="300"
+              aria-label="Page faults chart"></canvas>
+      <div id="paging-legend" class="legend"></div>
+      <div class="table-wrap">
+        <table id="paging-result" class="data-table">
+          <thead></thead><tbody></tbody>
+        </table>
+      </div>
+      <p id="paging-status" class="muted" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span data-i18n="footer">مختبر تعليمي — ليس قاعدة بيانات إنتاجية. ملفات ثابتة (HTML/CSS/JS) بدون مكتبات خارجية. شغّلها بـ: python3 cli.py serve</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
