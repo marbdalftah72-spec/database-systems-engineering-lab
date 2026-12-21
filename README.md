@@ -159,3 +159,18 @@ present, so the CLI, dashboard and benchmark always run standalone.
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
+
+
+---
+
+## 🖼️ Project Snapshot
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=160&section=header&text=Database%20Systems%20Lab&fontSize=36&fontColor=ffffff&animation=fadeIn" alt="Database Systems Engineering Lab cover" width="100%" />
+
+<a href="https://github.com/marbdalftah72-spec/database-systems-engineering-lab"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marbdalftah72-spec&repo=database-systems-engineering-lab&theme=tokyonight&hide_border=true" alt="Database Systems Engineering Lab card" /></a>
+
+**[🌐 Portfolio](https://marbdalftah72-spec.github.io/portfolio/)**
+
+</div>
