@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Database Systems Engineering Lab">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0c29"/>
+      <stop offset="0.55" stop-color="#1d2a5e"/>
+      <stop offset="1" stop-color="#0b3b4f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <!-- B+tree motif: root, internal nodes, linked leaves -->
+  <g stroke="url(#accent)" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M210 108 L128 190 M210 108 L292 190"/>
+    <path d="M128 214 L76 282 M128 214 L180 282 M292 214 L284 282 M292 214 L388 282"/>
+    <path d="M118 302 H138 M222 302 H242 M326 302 H346" stroke-dasharray="2 8"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">
+    <rect x="160" y="72" width="100" height="44" rx="10" fill="#13224d" stroke="#2dd4bf" stroke-width="3"/>
+    <text x="210" y="101" fill="#e2f5f1">17 | 30</text>
+    <rect x="78" y="178" width="100" height="44" rx="10" fill="#13224d" stroke="#38bdf8" stroke-width="3"/>
+    <text x="128" y="207" fill="#e2f5f1">6 | 12</text>
+    <rect x="242" y="178" width="100" height="44" rx="10" fill="#13224d" stroke="#38bdf8" stroke-width="3"/>
+    <text x="292" y="207" fill="#e2f5f1">20 | 30</text>
+    <g font-size="18">
+      <rect x="34" y="282" width="84" height="40" rx="9" fill="#0b3b4f" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="76" y="308" fill="#c9f2ec">5 · 6</text>
+      <rect x="138" y="282" width="84" height="40" rx="9" fill="#0b3b4f" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="180" y="308" fill="#c9f2ec">10 · 12</text>
+      <rect x="242" y="282" width="84" height="40" rx="9" fill="#0b3b4f" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="284" y="308" fill="#c9f2ec">17 · 20</text>
+      <rect x="346" y="282" width="84" height="40" rx="9" fill="#0b3b4f" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="388" y="308" fill="#c9f2ec">30</text>
+    </g>
+  </g>
+  <!-- Title block -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="500" y="158" font-size="62" font-weight="800" fill="#ffffff">Database Systems</text>
+    <text x="500" y="228" font-size="62" font-weight="800" fill="url(#accent)">Engineering Lab</text>
+    <text x="502" y="282" font-size="26" fill="#cbd5e1">B+tree storage · SQL engine · MVCC · optimizer</text>
+    <text x="502" y="320" font-size="26" fill="#94a3b8">Pure Python, zero dependencies — 460 tests</text>
+  </g>
+</svg>
